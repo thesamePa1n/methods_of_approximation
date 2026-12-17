@@ -21,13 +21,21 @@ for ci in range(N):
     bb[dof0] += f * h / 2
     bb[dof1] += f * h / 2
 
-for i, g in [(0, 1.0), (N, 0.0)]:
-    bb -= AA[:, i] * g
-    AA[i, :] = 0.0
-    AA[:, i] = 0.0
-    AA[i, i] = 1.0
-    bb[i] = g
+AA[0, :] = 0.0
+AA[0, 0] = 1.0
+bb[0] = 1.0
 
+AA[N, :] = 0.0
+AA[N, N] = 1.0
+bb[N] = 0.0
+
+# for i, g in [(0, 1.0), (N, 0.0)]:
+#     bb -= AA[:, i] * g
+#     AA[i, :] = 0.0
+#     AA[:, i] = 0.0
+#     AA[i, i] = 1.0
+#     bb[i] = g
+print(AA)
 u_manual = np.linalg.solve(AA, bb)
 
 print("Ручное решение:")
@@ -53,6 +61,7 @@ A = fem.assemble_matrix(a, bcs=bcs)
 b = fem.assemble_vector(L)
 fem.apply_lifting(b.array, [a], [bcs])
 fem.set_bc(b.array, bcs)
+print(A.to_dense())
 
 u_fem = np.linalg.solve(A.to_dense(), b.array)
 

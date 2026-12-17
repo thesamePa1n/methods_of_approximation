@@ -23,12 +23,13 @@ for ci in range(N):
     bb[dof1] += f * h / 2
 
 g = 5.0
-bb -= AA[:, 0] * g
+# bb -= AA[:, 0] * g
 AA[0, :] = 0.0
-AA[:, 0] = 0.0
+# AA[:, 0] = 0.0
 AA[0, 0] = 1.0
 bb[0] = g
 
+print(AA)
 u_manual = np.linalg.solve(AA, bb)
 
 print("Ручное решение:")
@@ -54,7 +55,7 @@ A = fem.assemble_matrix(a, bcs=bcs)
 b = fem.assemble_vector(L)
 fem.apply_lifting(b.array, [a], [bcs])
 fem.set_bc(b.array, bcs)
-
+print(A.to_dense())
 u_fem = np.linalg.solve(A.to_dense(), b.array)
 
 perm = np.argsort(V.tabulate_dof_coordinates()[:, 0])
